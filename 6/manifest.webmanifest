@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "6 ශ්‍රේණිය ගණිතය",
+  "short_name": "6 ගණිතය",
+  "description": "6 ශ්‍රේණිය සඳහා සිංහල ගණිත පාඩම් පොත",
+  "lang": "si",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff4bd",
+  "theme_color": "#fff4bd",
+  "icons": [
+    {
+      "src": "pics/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "pics/num.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}
