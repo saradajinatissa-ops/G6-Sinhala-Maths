@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g6-maths-v1';
+const CACHE_NAME = 'g6-maths-v2';
 const ASSET_LIST_URL = new URL('offline-assets.json', self.registration.scope);
 
 self.addEventListener('install', event => {
