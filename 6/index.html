@@ -715,9 +715,9 @@ window.addEventListener('message', function (e) {
 
 	function openZoom(pageEl) {
 		if (!pageEl) return;
-		var obj = pageEl.querySelector ? pageEl.querySelector('object[data]') : null;
-		var bw = obj ? 420 : 500;
-		var bh = obj ? 540 : 620;
+		var frame = pageEl.querySelector ? pageEl.querySelector('iframe[src]') : null;
+		var bw = frame ? 420 : 500;
+		var bh = frame ? 540 : 620;
 
 		inner.innerHTML = '';
 		inner.className = 'zoom-inner';
@@ -728,10 +728,12 @@ window.addEventListener('message', function (e) {
 		inner.appendChild(box);
 		cur = { bw: bw, bh: bh, page: box };
 
-		if (obj) {
-			var o = document.createElement('object');
-			o.setAttribute('data', obj.getAttribute('data'));
-			o.style.cssText = 'display:block;width:420px;height:540px;';
+		if (frame) {
+			var o = document.createElement('iframe');
+			o.setAttribute('src', frame.getAttribute('src'));
+			o.setAttribute('title', frame.getAttribute('title') || 'ගණිත පොත් පිටුව');
+			o.setAttribute('loading', 'eager');
+			o.style.cssText = 'display:block;width:420px;height:540px;border:0;background:#fff;';
 			box.appendChild(o);
 		} else {
 			var clone = pageEl.cloneNode(true);
@@ -836,6 +838,15 @@ window.addEventListener('message', function (e) {
   });
 
   if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (event) {
+      if (event.data && event.data.type === 'APP_UPDATED') {
+        if (!sessionStorage.getItem('g6-maths-reloaded-v5')) {
+          sessionStorage.setItem('g6-maths-reloaded-v5', '1');
+          window.location.reload();
+        }
+      }
+    });
+
     window.addEventListener('load', function () {
       var setupTimeout = window.setTimeout(function () {
         if (installButton.disabled) {

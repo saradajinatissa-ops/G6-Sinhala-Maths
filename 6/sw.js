@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g6-maths-v3';
+const CACHE_NAME = 'g6-maths-v5';
 const ASSET_LIST_URL = new URL('offline-assets.json', self.registration.scope);
 
 self.addEventListener('install', event => {
@@ -22,6 +22,8 @@ self.addEventListener('activate', event => {
       .filter(name => name.startsWith('g6-maths-') && name !== CACHE_NAME)
       .map(name => caches.delete(name)));
     await self.clients.claim();
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    clients.forEach(client => client.postMessage({ type: 'APP_UPDATED' }));
   })());
 });
 
@@ -32,11 +34,6 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) {
-      return cached;
-    }
-
     try {
       const response = await fetch(request);
       if (response.ok) {
@@ -45,6 +42,10 @@ self.addEventListener('fetch', event => {
       }
       return response;
     } catch (error) {
+      const cached = await caches.match(request);
+      if (cached) {
+        return cached;
+      }
       if (request.mode === 'navigate') {
         const appShell = await caches.match(new URL('./', self.registration.scope));
         if (appShell) {

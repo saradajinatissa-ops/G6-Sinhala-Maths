@@ -45,7 +45,7 @@ if(mypage%2==0){
 			{'class': 'own-size',
 				css: {width: 500, height: 620}
 			}).
-			html("<div class='loader'      style='position:absolute;top:0px;left:0px' ><object style='position:absolute;top:40px;left:40px;width:420px;height:540px;'  data='pages/page"+mypage+".html'   ></object><div style='position:absolute;width:50px;height:25px;background:#ffffff;top:5px;left:220px;text-align:center;border-radius:15px;cursor:pointer' class='up' onclick=$('.sj-book').turn('page',4)> පටුන </div><p style='position:absolute;top:5px;left:460px'>"+mypage+"</p></div><button type='button' class='zoomb' title='පිටුව ලොකු කරන්න' aria-label='පිටුව ලොකු කරන්න'></button>");
+			html("<div class='loader'      style='position:absolute;top:0px;left:0px' ><iframe style='position:absolute;top:40px;left:40px;width:420px;height:540px;border:0;background:#fff;' src='pages/page"+mypage+".html' loading='eager' title='ගණිත පොත් පිටුව "+mypage+"'></iframe><div style='position:absolute;width:50px;height:25px;background:#ffffff;top:5px;left:220px;text-align:center;border-radius:15px;cursor:pointer' class='up' onclick=$('.sj-book').turn('page',4)> පටුන </div><p style='position:absolute;top:5px;left:460px'>"+mypage+"</p></div><button type='button' class='zoomb' title='පිටුව ලොකු කරන්න' aria-label='පිටුව ලොකු කරන්න'></button>");
 			
 
 		if (book.turn('addPage', element, page)) {
@@ -56,7 +56,7 @@ if(mypage%2==0){
 			{'class': 'own-size',
 				css: {width: 500, height: 620}
 			}).
-			html("<div class='loader'  id='div1'    style='position:absolute;top:0px;left:0px' ><object style='position:absolute;top:40px;left:40px;width:420px;height:540px;'  data='pages/page"+mypage+".html'   ></object><div style='position:absolute;width:50px;height:25px;background:#ffffff;top:5px;left:220px;text-align:center;border-radius:15px;cursor:pointer' class='up' onclick=$('.sj-book').turn('page',4)> පටුන </div><p style='position:absolute;top:5px;left:460px'>"+mypage+"</p></div><button type='button' class='zoomb' title='පිටුව ලොකු කරන්න' aria-label='පිටුව ලොකු කරන්න'></button>");
+			html("<div class='loader'  id='div1'    style='position:absolute;top:0px;left:0px' ><iframe style='position:absolute;top:40px;left:40px;width:420px;height:540px;border:0;background:#fff;' src='pages/page"+mypage+".html' loading='eager' title='ගණිත පොත් පිටුව "+mypage+"'></iframe><div style='position:absolute;width:50px;height:25px;background:#ffffff;top:5px;left:220px;text-align:center;border-radius:15px;cursor:pointer' class='up' onclick=$('.sj-book').turn('page',4)> පටුන </div><p style='position:absolute;top:5px;left:460px'>"+mypage+"</p></div><button type='button' class='zoomb' title='පිටුව ලොකු කරන්න' aria-label='පිටුව ලොකු කරන්න'></button>");
 			
 
 		if (book.turn('addPage', element, page)) {
@@ -102,10 +102,11 @@ function zo(me){
 
 }
 function lod(){
-	
-	upabc.document.body.style.WebkitTransform ='scale(1.2)translate(10%,10%)';
-	if(mypage==70){upabc.document.body.style.WebkitTransform ='scale(1)translate(0%,0%)';}
+	if (typeof upabc !== 'undefined' && upabc.document && upabc.document.body) {
+		upabc.document.body.style.WebkitTransform ='scale(1.2)translate(10%,10%)';
+		if(mypage==70){upabc.document.body.style.WebkitTransform ='scale(1)translate(0%,0%)';}
 	}
+}
 
 
 function numberOfViews(book) {
