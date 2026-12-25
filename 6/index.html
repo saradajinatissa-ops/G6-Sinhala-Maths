@@ -34,6 +34,11 @@
       outline-offset: 2px;
     }
 
+    .pwa-install:disabled {
+      cursor: wait;
+      opacity: .8;
+    }
+
 	.up:hover{
 		background:#ccc;cursor:pointer
 		
@@ -52,7 +57,7 @@
 </head>
 <body onload="lod()" style="background-image:url('pics/bg.png');
     background-repeat:repeat;">
-  <button class="pwa-install" id="pwaInstall" type="button">📲 ස්ථාපනය කරන්න</button>
+  <button class="pwa-install" id="pwaInstall" type="button" disabled>📥 Offline සඳහා සූදානම් වෙමින්...</button>
 	
 	<script>
 	var pn=116;
@@ -832,10 +837,27 @@ window.addEventListener('message', function (e) {
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (error) {
-        console.error('Offline book setup failed:', error);
-      });
+      var setupTimeout = window.setTimeout(function () {
+        if (installButton.disabled) {
+          installButton.textContent = '⚠️ Offline සූදානම් නැත';
+        }
+      }, 120000);
+
+      navigator.serviceWorker.register('sw.js')
+        .then(function () { return navigator.serviceWorker.ready; })
+        .then(function () {
+          window.clearTimeout(setupTimeout);
+          installButton.disabled = false;
+          installButton.textContent = '📲 ස්ථාපනය කරන්න';
+        })
+        .catch(function (error) {
+          window.clearTimeout(setupTimeout);
+          installButton.textContent = '⚠️ Offline සූදානම් නැත';
+          console.error('Offline book setup failed:', error);
+        });
     });
+  } else {
+    installButton.textContent = '⚠️ Offline සහාය නොමැත';
   }
 })();
 </script>

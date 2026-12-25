@@ -1,4 +1,4 @@
-const CACHE_NAME = 'g6-maths-v2';
+const CACHE_NAME = 'g6-maths-v3';
 const ASSET_LIST_URL = new URL('offline-assets.json', self.registration.scope);
 
 self.addEventListener('install', event => {
@@ -37,11 +37,21 @@ self.addEventListener('fetch', event => {
       return cached;
     }
 
-    const response = await fetch(request);
-    if (response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      if (request.mode === 'navigate') {
+        const appShell = await caches.match(new URL('./', self.registration.scope));
+        if (appShell) {
+          return appShell;
+        }
+      }
+      throw error;
     }
-    return response;
   })());
 });
